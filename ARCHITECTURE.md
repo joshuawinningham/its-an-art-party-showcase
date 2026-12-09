@@ -141,9 +141,11 @@ Resend is called through a small wrapper that never throws and returns a boolean
 - **Configuration**: environment variables for the canonical site URL, the Postgres connection string, Clerk publishable and secret keys plus the webhook signing secret, the Blob read-write token, the Resend key with from and to addresses, and an optional outbound inquiry webhook.
 - **Database workflow**: Drizzle config points at the schema and the Postgres URL; a Neon development branch backs local work.
 - **Analytics**: Google Analytics 4 loaded with `lazyOnload` so it never competes with Largest Contentful Paint.
-- **Quality gates**: TypeScript strict mode and ESLint (Next core-web-vitals and TypeScript configs) at build time. There is no automated test suite or CI pipeline beyond Vercel's build.
+- **Quality gates**: TypeScript strict mode and ESLint (Next core-web-vitals and TypeScript configs).
+- **Browser tests** (added December 2026): 16 Playwright tests, each run in Chromium at desktop and phone size. They load every main page and check it fits the screen's width, walk the menu, open a blog post and check its article markup, follow an old `/blog/` address to its current one, read the sitemap, `robots.txt` and `llms.txt`, and exercise the contact form empty, filled in, and with the server failing. The form's request is answered inside the test browser, so no message is ever sent.
+- **CI** (added December 2026): a GitHub Actions workflow runs on every pull request and every push to `main`. One job runs ESLint and the TypeScript check; a second runs the browser tests against a local dev server. It uses no secrets and no database. Vercel still builds and deploys on its own.
 - **Security measures**: server-computed entitlements, signature-verified webhooks with replay-safe conditional updates, per-handler auth keyed to the caller, upload MIME allowlist and size limit, HTML escaping in email and JSON-LD, honeypot spam protection, public queries limited to public fields, and secrets confined to environment variables.
-- **Known gaps** (deliberately documented): no rate limiting on the inquiry and upload endpoints, no schema-validation library on the listing payload, upload type taken from the client-declared MIME type, and the sponsor cap enforced only in the UI.
+- **Known gaps** (deliberately documented): no rate limiting on the inquiry and upload endpoints, no schema-validation library on the listing payload, upload type taken from the client-declared MIME type, and the sponsor cap enforced only in the UI. The browser tests do not yet open the city directory pages, sign-in or billing, because those need a test database.
 
 ## 6. Timeline
 
@@ -159,5 +161,6 @@ Resend is called through a small wrapper that never throws and returns a boolean
 | 2026-08-06 | Lifecycle email; soft sponsor cap with waitlist; identifiable children removed from imagery |
 | 2026-08-07 | `llms.txt` route |
 | 2026-08-17 · 08-31 · 09-22 | Gilbert, Plano and Katy pages launched |
+| 2026-12-09 | GitHub Actions CI on every pull request and push to `main`; Playwright browser tests at desktop and phone size |
 
 About 120 commits between March and September 2026.
