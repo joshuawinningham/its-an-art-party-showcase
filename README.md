@@ -29,6 +29,7 @@ I designed, built, deployed and operate the site solo: the WordPress-to-Next.js 
 - **Soft sponsor cap** of three per city: when a city is full, the upgrade panel becomes an email waitlist.
 - **Lifecycle email**: listing live, sponsorship active, sponsorship lapsed, plus admin notifications for every transition, inquiry and waitlist signup.
 - **Search and AI visibility**: dynamic titles that include the live provider count, LocalBusiness ItemList and WebPage JSON-LD built from the actual listings, BlogPosting schema, a sitemap, and an `llms.txt` route.
+- **Automated checks on every pull request**: GitHub Actions runs ESLint and the TypeScript check, then 16 Playwright browser tests of the main pages, the menu, the blog and the contact form at desktop and phone size.
 - **Performance and privacy**: authentication JavaScript loads only on directory pages, images ship as AVIF and WebP with blur placeholders, analytics is deferred behind Largest Contentful Paint, and identifiable children were removed from all site imagery.
 
 ## Tech stack
@@ -42,6 +43,7 @@ I designed, built, deployed and operate the site solo: the WordPress-to-Next.js 
 | Email | Resend with hand-built HTML templates |
 | Styling | Tailwind CSS v4 and Tailwind Typography |
 | Hosting | Vercel, auto-deploying from `main` |
+| Testing and CI | Playwright (Chromium, desktop and phone size), GitHub Actions |
 
 ## Why it's built this way
 
