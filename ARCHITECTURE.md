@@ -1,6 +1,6 @@
 # It's an Art Party — architecture notes
 
-These notes describe the real system as of September 2026 and are derived from the private codebase. Nothing here is aspirational.
+These notes describe the real system as of December 2026 and are derived from the private codebase. Nothing here is aspirational.
 
 ## 1. System overview
 
@@ -11,7 +11,7 @@ flowchart LR
 
     subgraph Vercel["Next.js 16 on Vercel"]
         MK["(main) route group<br/>home, about, guides, blog<br/>no auth JS"]
-        CP["(directory) route group<br/>6 city pages, ISR 60s<br/>ClerkProvider mounted here only"]
+        CP["(directory) route group<br/>8 city pages, ISR 60s<br/>ClerkProvider mounted here only"]
         AL["/api/listing GET, POST<br/>(Clerk auth)"]
         AU["/api/upload (Clerk auth)"]
         AI["/api/inquiry (public)"]
@@ -63,9 +63,9 @@ Waitlist signups and inquiries are not stored; they are emails.
 
 ## 3. Routes
 
-**Marketing, route group `(main)`**: home, about, kids birthdays, art lessons, contact, blog index, and blog posts at the site root (statically generated from an in-code post list, with BlogPosting and BreadcrumbList JSON-LD). This group's layout has no Clerk provider, so these pages ship no auth JavaScript.
+**Marketing, route group `(main)`**: home, about, kids birthdays, art lessons, contact, blog index, and blog posts at the site root (statically generated from an in-code post list, with BlogPosting and BreadcrumbList JSON-LD, plus FAQPage for a post that carries an FAQ). This group's layout has no Clerk provider, so these pages ship no auth JavaScript.
 
-**Directory, route group `(directory)`**: six city pages, each an async server component with `revalidate = 60`, per-page `generateMetadata`, server-fetched listings, and a `#get-listed` section containing the provider form, the upgrade panel and a directory contact form. The layout mounts the Clerk provider with brand appearance settings and a sign-out URL that returns to the current page.
+**Directory, route group `(directory)`**: eight city pages, each an async server component with `revalidate = 60`, per-page `generateMetadata`, server-fetched listings, and a `#get-listed` section containing the provider form, the upgrade panel and a directory contact form. The layout mounts the Clerk provider with brand appearance settings and a sign-out URL that returns to the current page.
 
 **API route handlers**
 
@@ -86,7 +86,7 @@ All mutations go through route handlers called with `fetch` from client componen
 
 ### Authentication
 
-Clerk's middleware runs on every non-static request (mounted under Next 16's `proxy` convention) but protects no routes by itself. Authorization is enforced inside each protected handler by calling Clerk's `auth()` and keying every read and write to the caller's user id. Every signed-in user is a potential provider; there are no roles, no admin accounts and no publicMetadata. The only entitlement is the Clerk Billing plan for sponsored placement, checked client-side for UI and server-side for data.
+Clerk's middleware (mounted under Next 16's `proxy` convention) runs only on the city directory pages and the API routes, so the marketing pages and blog render without Clerk keys; it protects no routes by itself. Authorization is enforced inside each protected handler by calling Clerk's `auth()` and keying every read and write to the caller's user id. Every signed-in user is a potential provider; there are no roles, no admin accounts and no publicMetadata. The only entitlement is the Clerk Billing plan for sponsored placement, checked client-side for UI and server-side for data.
 
 ### Listing lifecycle
 
@@ -161,6 +161,8 @@ Resend is called through a small wrapper that never throws and returns a boolean
 | 2026-08-06 | Lifecycle email; soft sponsor cap with waitlist; identifiable children removed from imagery |
 | 2026-08-07 | `llms.txt` route |
 | 2026-08-17 · 08-31 · 09-22 | Gilbert, Plano and Katy pages launched |
+| 2026-10-27 | McKinney and Alpharetta pages launched together |
+| 2026-10-31 | At-home party guide refreshed with FAQPage markup and linked from every city page; Clerk middleware narrowed to directory and API routes |
 | 2026-12-09 | GitHub Actions CI on every pull request and push to `main`; Playwright browser tests at desktop and phone size |
 
-About 120 commits between March and September 2026.
+About 130 commits between March and December 2026.

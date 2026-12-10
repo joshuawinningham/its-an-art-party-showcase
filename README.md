@@ -9,7 +9,7 @@
 
 It's an Art Party is a directory of kids' painting-party providers, with a live page for each city it covers. Families land on a city page from search, read local guidance about what a good paint party includes, and contact providers directly by phone, email or website. Providers sign up, create one free listing with their logo and details, and can upgrade to a paid "Sponsored Result" that places them at the top of their city's page with a badge.
 
-The site began as a single Charlotte, NC party business built on WordPress. In March 2026 I rebuilt it in Next.js, preserving every old URL, and pivoted it into a multi-city directory. It now serves six city pages: Charlotte NC, Scottsdale AZ, Gilbert AZ, Frisco TX, Plano TX and Katy TX, launched on a roughly two-week cadence with unique local copy for each.
+The site began as a single Charlotte, NC party business built on WordPress. In March 2026 I rebuilt it in Next.js, preserving every old URL, and pivoted it into a multi-city directory. It now serves eight city pages: Charlotte NC, Scottsdale AZ, Gilbert AZ, Frisco TX, Plano TX, Katy TX, McKinney TX and Alpharetta GA, launched one or two at a time with unique local copy for each.
 
 ## Who uses it
 
@@ -28,7 +28,7 @@ I designed, built, deployed and operate the site solo: the WordPress-to-Next.js 
 - **Sponsored Results**: a monthly subscription through Clerk Billing that flips a listing's placement server-side via signature-verified webhooks. Sponsors are ordered first-come-first-served by the moment their sponsorship started; free listings stay live if a subscription lapses, only the placement changes.
 - **Soft sponsor cap** of three per city: when a city is full, the upgrade panel becomes an email waitlist.
 - **Lifecycle email**: listing live, sponsorship active, sponsorship lapsed, plus admin notifications for every transition, inquiry and waitlist signup.
-- **Search and AI visibility**: dynamic titles that include the live provider count, LocalBusiness ItemList and WebPage JSON-LD built from the actual listings, BlogPosting schema, a sitemap, and an `llms.txt` route.
+- **Search and AI visibility**: dynamic titles that include the live provider count, LocalBusiness ItemList and WebPage JSON-LD built from the actual listings, BlogPosting schema (plus FAQPage on the at-home party guide), a sitemap, and an `llms.txt` route.
 - **Automated checks on every pull request**: GitHub Actions runs ESLint and the TypeScript check, then 16 Playwright browser tests of the main pages, the menu, the blog and the contact form at desktop and phone size.
 - **Performance and privacy**: authentication JavaScript loads only on directory pages, images ship as AVIF and WebP with blur placeholders, analytics is deferred behind Largest Contentful Paint, and identifiable children were removed from all site imagery.
 
